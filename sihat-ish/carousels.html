@@ -31,5 +31,5 @@ label:[
 ['',lab('Ingredients: aqua, glycerin, <span><mark>parfum</mark>, citric acid,</span> sodium benzoate, phenoxyethanol'),'<h2>4. Anything you react to</h2><p>Know what bothers your skin? Look for it every time. Unfamiliar names aren’t a warning sign on their own.</p>'],
 ['',lab('Made by<br>Distributed by<br>Address<br>Contact'),'<h2>5. Who made it</h2><p>No company, no batch number and no dates? Be cautious.</p>'],
 ['n','','<h1>Pick one bottle in your bathroom tonight.</h1><p>Check these five things. Changed smell, colour or texture, or anything like mould? Throw it out.</p>','Follow for more']]};
-document.write(Object.entries(D).map(([k,v])=>v.map(([c,a,t,r],i)=>`<section class="s ${c}" id="${k}-${i+1}">${a?`<div class="art">${a}</div>`:'<div style="margin:auto 0 0"></div>'}<div>${t}</div><div class="f"><span>Sihat PJ</span><span>${r||(i+1)+' / '+v.length}</span></div></section>`).join('')).join(''));
+document.write(Object.entries(D).map(([k,v])=>v.map(([c,a,t,r],i)=>`<section class="s ${c}" id="${k}-${i+1}">${a?`<div class="art">${a}</div>`:'<div style="margin:auto 0 0"></div>'}<div>${t}</div><div class="f"><span>Sihat-ish</span><span>${r||(i+1)+' / '+v.length}</span></div></section>`).join('')).join(''));
 </script></body></html>
