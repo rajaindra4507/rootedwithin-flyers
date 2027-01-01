@@ -16,7 +16,7 @@ nav{display:flex;gap:18px;overflow-x:auto;margin-top:14px}nav a{flex:none;paddin
 .weeks h2{font-size:23px}.d{display:grid;grid-template-columns:28px 44px 1fr;gap:10px;align-items:center;min-height:52px;border-top:1px solid #141d3855;cursor:pointer}
 .d b{font-weight:600}.d input{width:24px;height:24px;accent-color:#141d38;margin:0}.d:has(:checked) span{text-decoration:line-through;opacity:.65}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}label.l{font-weight:600;display:block}
-.links input{display:block;width:100%;height:46px;margin-top:6px;padding:0 12px;font:16px Inter,sans-serif;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink)}
+.links input,.l input{display:block;width:100%;height:46px;margin-top:6px;padding:0 12px;font:16px Inter,sans-serif;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink)}
 .item{border-top:1px solid var(--line);padding:26px 0}.t{background:var(--card);border-radius:10px;padding:16px;margin-top:12px}
 .t>div{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-weight:600}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:light-dark(#141d38,#ffc65c);color:light-dark(#fff,#141d38);cursor:pointer;flex:none}
@@ -30,30 +30,30 @@ button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;bo
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.item ol{padding-left:22px;margin:10px 0;max-width:66ch}.item li{margin:6px 0}
 .pics{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.pics img{height:130px;max-width:100%;object-fit:contain;border-radius:8px}
 </style></head><body>
-<header class="band top"><div class="in"><h1>Sihat Vibe: go live today</h1><p>Work down the steps. Each button opens the page you need or copies the text to paste. Set up the accounts only. Nothing gets posted yet.</p>
+<header class="band top"><div class="in"><h1>Sihat Vibe: finish the setup</h1><p>Gmail, the Kit newsletter and Instagram are open. Work through what’s left. Nothing gets posted yet.</p>
 <nav aria-label="Sections"><a href="#setup">Set up accounts</a><a href="#plan">Posting plan</a><a href="#videos">Videos</a><a href="#carousels">Carousels</a><a href="#email">Emails</a><a href="#posts">Facebook and WhatsApp</a></nav><div id="todo" class="todo"></div></div></header>
 <main><section class="band" id="setup"><div class="in"><h2>Set up the accounts</h2><p class="mut">Use one business email you’ll keep. Turn on two-step login for each account. Your ticks and links are saved on this device only.</p><div id="s"></div></div></section>
 <section class="band top" id="plan"><div class="in"><h2>Your first two weeks of posts</h2><p>Start on any Monday, once the accounts are ready and you’ve checked the content.</p><div class="weeks" id="wk"></div></div></section>
 <section class="band" id="videos"><div class="in"><h2>Four short videos</h2><p class="mut">Film upright on your phone, in daylight. Post the same video to TikTok, Instagram Reels and Facebook, with burned-in captions.</p><div id="v"></div></div></section>
 <section class="band" id="carousels"><div class="in"><h2>Two carousels</h2><p class="mut">Touch and hold a picture to save it. Post them in order.</p><div id="c"></div></div></section>
-<section class="band" id="email"><div class="in"><h2>Welcome email and two newsletters</h2><p class="mut">Set the welcome email to send automatically in Beehiiv. Change <b>FIRST NAME</b> to Beehiiv’s own name tag.</p><div id="e"></div></div></section>
+<section class="band" id="email"><div class="in"><h2>Welcome email and two newsletters</h2><p class="mut">Send the newsletters in Kit as broadcasts. Kit adds the unsubscribe link and address. Keep the welcome email for later: the free plan can’t send it automatically, and the confirmation email already delivers the guide.</p><div id="e"></div></div></section>
 <section class="band" id="posts"><div class="in"><h2>Facebook and WhatsApp</h2><p class="mut">For Facebook groups, check the rules on links before you post.</p><div id="p"></div></div></section></main>
 <script>{
 const FOOT=`Sihat Vibe is published by CMG Wellness. We also sell health products, and we’ll always label it clearly if we feature one.
-General information only, not medical advice.
-ADD: unsubscribe link and business address (check Beehiiv’s footer settings)`;
+General information only, not medical advice.`;
 const W=[['Mon','Facebook question + WhatsApp hello'],['Tue','Video 1: hair by 3pm'],['Wed','Carousel 1: hair washing'],['Fri','Video 2: a Sihat Vibe hour in Brickfields'],['Sun','Newsletter 1 + WhatsApp link']];
 const X=[['Mon','Facebook question + WhatsApp tip'],['Tue','Video 3: what 12M means'],['Wed','Carousel 2: check any bottle'],['Fri','Video 4: 5-minute night routine'],['Sun','Newsletter 2 + WhatsApp link']];
 const go=(u,n)=>`<a class="go" href="${u}" target="_blank" rel="noopener">${n}</a>`,fld=(k,n)=>`<label class="l" style="margin-top:16px;max-width:560px">${n}<input id="u-${k}" type="url" placeholder="https://"></label>`;
+const KIT='https://sihat-vibe.kit.com/sihatvibe';
 const A=[
-{t:'Check the username is free',h:()=>`<p>You want <b>sihatvibe</b> everywhere. A page that says “not available” or “couldn’t find” usually means it’s free. TikTok gave me an unclear answer, and I couldn’t check the others, so look at each one.</p><div class="row">${go('https://www.instagram.com/sihatvibe/','Check Instagram')}${go('https://www.tiktok.com/@sihatvibe','Check TikTok')}${go('https://www.facebook.com/sihatvibe','Check Facebook')}</div><p>If one is taken, use <b>sihatvibe.my</b> on all of them.</p>`},
+{t:'Usernames',h:()=>`<p>Instagram is <b>sihatvibe</b>. On TikTok, that name gave an unclear answer and <b>vibesihat</b> is an older account with 9 videos, so use <b>sihatvibe.my</b>.</p><div class="row">${go('https://www.tiktok.com/@sihatvibe.my','Check TikTok')}${go('https://www.facebook.com/sihatvibe','Check Facebook')}</div>`},
 {t:'Save the logos',h:()=>`<p>Use the Sihat Vibe one on your accounts. The others are for language versions, such as posters. Touch and hold, or right-click, to save.</p><div class="pics"><img src="sihat-profile.png" alt="Sihat Vibe logo"><img src="health-profile.png" alt="Health Vibe logo"><img src="arokya-profile.png" alt="Arokya Vibe logo in Tamil"><img src="jiankang-profile.png" alt="Jiankang Vibe logo in Chinese"><img src="sihat-cover.png" alt="Facebook cover"><img src="newsletter-banner.png" alt="Newsletter banner"></div>`},
-{t:'Open Beehiiv for the newsletter',h:()=>`<p>Do this before social media, because every profile links to it.</p><div class="row">${go('https://app.beehiiv.com/signup','Open Beehiiv sign-up')}${go(PDF,'Download the guide PDF')}${go('https://drive.google.com/drive/my-drive','Open Google Drive')}</div>${box('Newsletter name','Sihat Vibe')}${box('Description','Small habits. Good vibes. One useful email a week with simple tips and good local spots around Selangor and KL. By CMG Wellness.')}${box('Sender name','Navin from Sihat Vibe')}<ol><li>Choose the free plan. Pick <b>sihatvibe</b> as the web address if it’s offered.</li><li>Add your business address in the publication settings. If it’s blank, Beehiiv shows its New York address.</li><li>Upload the guide PDF to Google Drive. Set it to “Anyone with the link can view” and copy the link.</li><li>Paste both links here, so they fill into the emails and posts below.</li></ol>${fld('signup','Newsletter sign-up page')}${fld('guide','Guide PDF link')}<ol start="5"><li>In Beehiiv, go to Settings, Emails, Preset Emails, then Configure Welcome Email. Paste in the <a href="#email">welcome email</a>.</li></ol>`},
-{t:'Open Instagram',h:()=>`<div class="row">${go('https://www.instagram.com/accounts/emailsignup/','Open Instagram sign-up')}</div>${box('Name','Sihat Vibe | Selangor & KL')}${box('Username','sihatvibe')}${box('Bio','Small habits. Good vibes 😄\nSimple tips + good local spots\nBy CMG Wellness\n👇 Free 5-minute night routine')}${box('Website','{signup}')}<p>Then switch to a professional account and choose Business, so you can see saves and shares.</p>`},
+{t:'Newsletter on Kit (live)',h:()=>`<p>The sign-up page and confirmation email work. These links already fill the emails and posts below.</p><div class="row">${go(KIT,'Open the sign-up page')}${go('https://app.kit.com/','Open Kit')}</div>${fld('signup','Newsletter sign-up page')}${fld('guide','Guide PDF link')}<ol><li>In Kit’s settings, replace the Seattle address with your business address. Don’t use your home.</li><li>If you like, change the confirmation button colour to <b>#141D38</b>.</li></ol>`},
+{t:'Add the Instagram link',h:()=>`<p>Do this in the phone app: Edit profile, Links, Add external link.</p>${box('Link','{signup}')}${box('Link title','Free 5-minute night routine')}<p>Then check that the account type is Business.</p>`},
 {t:'Create the Facebook Page',h:()=>`<p>Log in to your own Facebook first. Make a Page, not a second personal profile.</p><div class="row">${go('https://www.facebook.com/pages/create','Create the Page')}</div>${box('Page name','Sihat Vibe')}${box('Category','Health & wellness website')}${box('Bio','Small habits. Good vibes. Simple tips and good local spots. By CMG Wellness.')}${box('Sign Up button link','{signup}')}<p>Afterwards, connect Instagram in the Page settings.</p>`},
-{t:'Open TikTok',h:()=>`<div class="row">${go('https://www.tiktok.com/signup','Open TikTok sign-up')}</div>${box('Name','Sihat Vibe')}${box('Username','sihatvibe')}${box('Bio','Small habits. Good vibes. Simple tips + good local spots. By CMG Wellness')}<p>If TikTok won’t let you add a clickable link yet, end video 4 with “Comment GUIDE and I’ll send it to you.”</p>`},
+{t:'Open TikTok',h:()=>`<div class="row">${go('https://www.tiktok.com/signup','Open TikTok sign-up')}</div>${box('Name','Sihat Vibe')}${box('Username','sihatvibe.my')}${box('Bio','Small habits. Good vibes. Simple tips + good local spots. By CMG Wellness')}<p>If TikTok won’t let you add a clickable link yet, end video 4 with “Comment GUIDE and I’ll send it to you.”</p>`},
 {t:'Create the WhatsApp Channel',h:()=>`<p>Do this on your phone with the business number: open Updates, tap +, then Create channel.</p><div class="row">${go('https://web.whatsapp.com/','Open WhatsApp Web')}${go('https://faq.whatsapp.com/794229125227200/','WhatsApp’s instructions')}</div>${box('Channel name','Sihat Vibe')}${box('Description','Small habits. Good vibes. One useful tip and one good local spot each week. By CMG Wellness. General information only, not medical advice.')}${fld('channel','WhatsApp Channel link')}`},
-{t:'Test it, then stop',h:()=>`<ol><li>Sign up for the newsletter with a different email address.</li><li>Check the welcome email arrives and the guide opens.</li><li>Check your own business address and the unsubscribe link both show.</li><li>Tap the link on each profile to check it goes to your sign-up page.</li></ol><p>You’re live. Leave the profiles empty until you’re happy with the content below.</p>`}];
+{t:'Test it, then stop',h:()=>`<ol><li>Sign up for the newsletter with a different email address.</li><li>Check the confirmation email arrives and the guide opens.</li><li>Check your own business address and the unsubscribe link both show.</li><li>Tap the link on each profile to check it goes to your sign-up page.</li></ol><p>You’re live. Leave the profiles empty until you’re happy with the content below.</p>`}];
 const PDF='https://raw.githubusercontent.com/rajaindra4507/rootedwithin-flyers/claude/practical-mccarthy-74wnwt/sihat-vibe/Sihat-Vibe-Night-Routine-Launch.pdf';
 const V=[
 {t:'1. Why your hair gives up by 3pm',m:'About 25 seconds',s:[['0–3s','“Good hair at 8am. This by 3pm. Why?”','Before and after of your own hair, or a selfie outside'],['3–10s','“Our air is full of moisture. Hair takes some of it in, so it frizzes and puffs up.”','Walking outdoors'],['10–15s','“Add sweat, scalp oil and dust, and your roots go flat.”','Helmet, cap or a hot car park'],['15–22s','“Two easy fixes. Don’t tie or cover wet hair. And blot it with a towel, don’t rub.”','Blotting with an old T-shirt'],['22–25s','“Follow Sihat Vibe for more like this.”','Smile to camera']],c:`Good hair at 8am, gone by 3pm? It’s the weather, not you.
@@ -122,7 +122,7 @@ Save this and check one bottle tonight. Which one are you throwing out first?
 const E=[['Welcome email (sends automatically)',`Subject: Welcome to Sihat Vibe: your 5-minute night routine
 Preview: Plus what I’ll send you each week
 
-Hi FIRST NAME,
+Hi,
 
 I’m Navin from Sihat Vibe. Here’s the guide you asked for:
 {guide}
@@ -145,7 +145,7 @@ Sihat Vibe by CMG Wellness
 ${FOOT}`],['Newsletter 1',`Subject: Why your hair gives up by 3pm
 Preview: Plus a Sihat Vibe hour in Brickfields
 
-Hi FIRST NAME,
+Hi,
 
 You leave home looking fine. By 3pm, your hair has other plans.
 
@@ -174,7 +174,7 @@ Sihat Vibe by CMG Wellness
 ${FOOT}`],['Newsletter 2',`Subject: Check one bottle in your bathroom tonight
 Preview: It takes a minute
 
-Hi FIRST NAME,
+Hi,
 
 Turn one bottle around tonight. The useful part is on the back.
 
@@ -255,7 +255,7 @@ $('c').innerHTML=C.map(c=>`<article class="item"><h3>${c.t}</h3><div class="car"
 $('e').innerHTML=E.map(e=>box(...e)).join('');$('p').innerHTML=P.map(e=>box(...e)).join('');
 const url=k=>$('u-'+k).value.trim()||L[k],fill=t=>t.replace(/\{(signup|guide|channel)\}/g,(m,k)=>url(k));
 const draw=()=>T.forEach((t,i)=>$('x'+i).textContent=fill(t));
-Object.keys(L).forEach(k=>{const e=$('u-'+k);e.value=get(k);e.addEventListener('input',()=>{put(k,e.value);draw()})});draw();
+Object.keys(L).forEach(k=>{const e=$('u-'+k);e.value=get(k)||({signup:KIT,guide:PDF})[k]||'';e.addEventListener('input',()=>{put(k,e.value);draw()})});draw();
 document.querySelectorAll('.d input').forEach(e=>{e.checked=get(e.id)==='1';e.addEventListener('change',()=>put(e.id,e.checked?'1':''))});
 const mv=(k,s)=>{const c=$('car-'+k);c.scrollBy({left:s*(c.firstElementChild.offsetWidth+12),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)return mv(b.dataset.k,+b.dataset.s);
