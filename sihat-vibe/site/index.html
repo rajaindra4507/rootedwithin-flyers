@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sihat Vibe</title>
+<meta name="description" content="One free wellness email a week for Selangor and KL, by CMG Wellness.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap"><style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#141d38;font:17px/1.6 Inter,"Noto Sans Tamil","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+h1,h2,h3,.nm{font-family:"Inter Tight","Noto Sans Tamil","Noto Sans SC",system-ui,sans-serif;font-weight:700;line-height:1.2;margin:0}
+.b{padding:clamp(24px,5vw,64px) max(5vw,16px)}.in{max-width:1000px;margin:auto}.y{background:#ffc65c}
+.lg{display:flex;flex-wrap:wrap;gap:8px}button{font:600 16px Inter,"Noto Sans Tamil","Noto Sans SC",sans-serif;min-height:46px;padding:0 18px;border:2px solid #141d38;border-radius:8px;background:none;color:#141d38;cursor:pointer}button[aria-pressed=true]{background:#141d38;color:#fff}
+.nm{display:flex;align-items:center;gap:.16em;font-size:clamp(40px,9.5vw,88px);margin:clamp(36px,7vw,72px) 0 14px}.nm svg{width:1.05em;flex:none}.nm em{font-style:normal;color:#2458b8}:lang(ta) .nm{font-size:clamp(25px,6.6vw,64px)}
+h1{font-size:clamp(25px,4.4vw,38px);max-width:24ch}h2{font-size:28px;margin-bottom:6px}h3{font-size:20px}:lang(ta) h1{font-size:clamp(22px,3.8vw,32px)}p{max-width:60ch;margin:12px 0}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;margin-top:10px;border-radius:8px;background:#141d38;color:#fff;font-weight:600;text-decoration:none}.go:not([href]){background:#fff;color:#141d38;border:2px dashed #141d38}
+.r{border-top:1px solid #d5d9e4;padding:20px 0}.r p{margin:4px 0 0}footer{font-size:15px;color:#4b5670}:focus-visible{outline:3px solid #2458b8;outline-offset:3px}
+</style></head><body>
+<header class="b y"><div class="in"><div class="lg" role="group" aria-label="Language / Bahasa / மொழி / 语言"><button data-l="ms" lang="ms">BM</button><button data-l="en" lang="en">English</button><button data-l="ta" lang="ta">தமிழ்</button><button data-l="zh" lang="zh-Hans">中文</button></div>
+<div class="nm"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 32 50 82 83 32" fill="none" stroke="#141d38" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="27" r="13" fill="#2458b8"/></svg><span><span id="a"></span> <em id="v"></em></span></div><h1 id="h"></h1><p id="p"></p><a class="go" id="go"></a></div></header>
+<main class="b"><div class="in"><h2 id="w"></h2><div id="i"></div></div></main>
+<section class="b y"><div class="in"><h2 id="g"></h2><p id="gp"></p></div></section>
+<footer class="b"><div class="in"><p id="n"></p><p id="f"></p></div></footer>
+<script>
+/* Paste the Beehiiv sign-up page link between the quotes when it is ready. */
+const SIGNUP='';
+const D={
+ms:{lang:'ms',a:'Sihat',v:'Vibe',h:'Tabiat kecil, vibe baik.',p:'Satu emel percuma setiap minggu dengan tip kesihatan yang mudah dan tempat menarik di sekitar Selangor dan KL.',go:'Sertai percuma',so:'Pendaftaran akan dibuka tidak lama lagi',w:'Apa yang anda dapat',i:[['Satu tip berguna','Mudah dicuba pada minggu yang sama.'],['Satu tempat tempatan','Tempat untuk berjalan, makan atau berehat.'],['Satu jawapan jelas','Untuk soalan kesihatan yang ramai orang tanya.']],g:'Hadiah pertama: rutin malam 5 minit',gp:'Panduan ringkas dengan senarai semak untuk 7 malam. Anda akan terima pautannya selepas mendaftar.',n:'Emel pertama ditulis dalam bahasa Inggeris yang mudah.',f:'Diterbitkan oleh CMG Wellness. Kami juga menjual produk kesihatan dan akan melabelkannya dengan jelas jika ditampilkan. Maklumat umum sahaja, bukan nasihat perubatan.'},
+en:{lang:'en',a:'Health',v:'Vibe',h:'Small habits. Good vibes.',p:'One free email a week with a simple health tip and a good local spot around Selangor and KL.',go:'Join free',so:'Sign-up opens soon',w:'What you get each week',i:[['One useful tip','Easy enough to try the same week.'],['One local spot','Somewhere to walk, eat or unwind.'],['One clear answer','To a health question many people ask.']],g:'Your first gift: a 5-minute night routine',gp:'A short guide with a 7-night tick sheet. You’ll get the link after you sign up.',n:'The emails are in simple English for now.',f:'Published by CMG Wellness. We also sell health products, and we’ll always label it clearly if we feature one. General information only, not medical advice.'},
+ta:{lang:'ta',a:'ஆரோக்கிய',v:'வைப்',h:'சின்ன பழக்கம், நல்ல வைப்.',p:'வாரம் ஒரு இலவச மின்னஞ்சல். எளிய சுகாதாரக் குறிப்பும், சிலாங்கூர் மற்றும் கோலாலம்பூரில் ஒரு நல்ல இடமும்.',go:'இலவசமாகச் சேருங்கள்',so:'பதிவு விரைவில் தொடங்கும்',w:'ஒவ்வொரு வாரமும் உங்களுக்கு',i:[['ஒரு பயனுள்ள குறிப்பு','அதே வாரத்தில் எளிதாக முயற்சி செய்யலாம்.'],['ஒரு உள்ளூர் இடம்','நடக்க, சாப்பிட அல்லது ஓய்வெடுக்க.'],['ஒரு தெளிவான பதில்','பலர் கேட்கும் சுகாதாரக் கேள்விக்கு.']],g:'முதல் பரிசு: 5 நிமிட இரவுப் பழக்கம்',gp:'7 இரவுகளுக்கான சரிபார்ப்புப் பட்டியலுடன் ஒரு சிறிய வழிகாட்டி. பதிவு செய்த பிறகு இணைப்பு கிடைக்கும்.',n:'மின்னஞ்சல்கள் தற்போது எளிய ஆங்கிலத்தில் இருக்கும்.',f:'வெளியீடு: CMG Wellness. நாங்கள் சுகாதாரப் பொருட்களையும் விற்கிறோம். அவற்றைக் குறிப்பிட்டால் தெளிவாகத் தெரிவிப்போம். இது பொதுத் தகவல் மட்டுமே, மருத்துவ ஆலோசனை அல்ல.'},
+zh:{lang:'zh-Hans',a:'健康',v:'Vibe',h:'小习惯，好状态。',p:'每周一封免费邮件，分享一个简单的健康小贴士，以及雪兰莪和吉隆坡的一个好去处。',go:'免费加入',so:'即将开放订阅',w:'每周你会收到',i:[['一个实用小贴士','当周就能轻松试试。'],['一个本地好去处','适合散步、用餐或放松。'],['一个清楚的解答','回答大家常问的健康问题。']],g:'第一份礼物：5分钟睡前习惯',gp:'简短指南，附7晚打卡表。订阅后即可收到链接。',n:'邮件目前以简单英文撰写。',f:'由 CMG Wellness 出版。我们也销售健康产品，如有介绍，一定会清楚标明。内容仅供一般参考，并非医疗建议。'}};
+const $=x=>document.getElementById(x);
+function show(k,save){const d=D[k];document.documentElement.lang=d.lang;for(const x of ['a','v','h','p','w','g','gp','n','f'])$(x).textContent=d[x];document.title=d.a+' '+d.v;
+$('i').innerHTML=d.i.map(([a,b])=>`<div class="r"><h3>${a}</h3><p>${b}</p></div>`).join('');const g=$('go');g.textContent=SIGNUP?d.go:d.so;if(SIGNUP)g.href=SIGNUP;
+document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k));if(save)try{localStorage.setItem('vibe-lang',k)}catch{}}
+/* Language order: link (?lang=ta or #ta), last choice, phone language, then BM. */
+let s;try{s=localStorage.getItem('vibe-lang')}catch{}const own=x=>x&&Object.hasOwn(D,x)?x:null;
+const ph=(navigator.languages||[]).map(x=>x.slice(0,2).toLowerCase()).find(own);
+show(own(new URLSearchParams(location.search).get('lang'))||own(location.hash.slice(1))||own(s)||ph||'ms');
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.l,1)));addEventListener('hashchange',()=>{const k=own(location.hash.slice(1));if(k)show(k)});
+</script></body></html>
